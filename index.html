@@ -176,8 +176,8 @@ nav li a:hover,nav li a:focus-visible{background:var(--redd);outline:none}
 <div class="side">
 <p>The Arabs, who ruled Sicily for over two centuries from the 800s, knew that dried dough keeps for months, ideal for long journeys. In 1154 the geographer al-Idrisi, writing for the Norman king Roger II, described the town of Trabia near Palermo, where water-driven mills and farms produced so much pasta that it was shipped across the Mediterranean.</p>
 <p>For centuries pasta was festive food for the rich. That changed in 17th-century Naples, when wheat got cheap, meat got expensive, and a mechanical screw press, the <i>torchio</i>, made pasta in bulk. Neapolitans went from "leaf-eaters" to <i>mangiamaccheroni</i>, "macaroni-eaters", buying plain pasta from street stalls and eating it with their hands.</p>
-<div class="quote"><b>Pasta</b>simply means "paste" or "dough" in Italian. The word for the whole family of shapes is older than most of the shapes themselves.</div>
 <p>Tomato came late. The Americas' tomato reached Italy in the 1500s, but the first printed recipe pairing pasta with tomato sauce only appeared in Naples in 1839.</p>
+<div class="quote"><b>Did you know?</b>The word <i>pasta</i> simply means "paste" or "dough" in Italian. The word for the whole family of shapes is older than most of the shapes themselves.</div>
 </div>
 <ol class="tl">
 <li><time>c. 1154</time><h3>Sicily's pasta mills</h3><p>Al-Idrisi records a working dried-pasta industry at Trabia, the oldest clear evidence of pasta made for trade.</p></li>
@@ -264,6 +264,7 @@ nav li a:hover,nav li a:focus-visible{background:var(--redd);outline:none}
 <div><b>Richer dough</b>For filled pasta, many cooks add extra yolks for colour and silkiness.</div>
 <div><b>Egg-free fresh pasta</b>In the south, semolina and water are shaped by hand into orecchiette, cavatelli and more.</div>
 </div>
+<div class="vids"><a class="vid" href="https://www.youtube.com/watch?v=da_CvQB_KO0" target="_blank" rel="noopener"><span class="pl" aria-hidden="true"></span><span>Watch: fresh egg pasta dough<small>Pasta Evangelists · YouTube</small></span></a></div>
 </div>
 </div>
 <div class="tech">
@@ -490,7 +491,7 @@ const ic={
 spaghetti:()=>{let s='';for(let i=0;i<7;i++){const y=18+i*10;s+=`<path d="M8 ${y} C 60 ${y-4} 140 ${y+4} 192 ${y-2}" stroke="${P}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`}return s},
 linguine:()=>{let s='';for(let i=0;i<6;i++){const y=20+i*11;s+=`<path d="M8 ${y} C 60 ${y-4} 140 ${y+4} 192 ${y-2}" stroke="${P}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`}return s},
 bucatini:()=>{let s='';for(let i=0;i<5;i++){const y=22+i*13;s+=`<path d="M14 ${y} L 186 ${y-3}" stroke="${P}" stroke-width="8" stroke-linecap="butt"/><ellipse cx="14" cy="${y}" rx="2.6" ry="4" fill="${D}"/><circle cx="14" cy="${y}" r="1.4" fill="var(--card)"/>`}return s},
-tagliatelle:()=>{let s='';for(let i=0;i<6;i++){s+=`<ellipse cx="100" cy="50" rx="${70-i*9}" ry="${34-i*4}" stroke="${P}" stroke-width="7" fill="none" transform="rotate(${i*12-30} 100 50)"/>`}return s+`<ellipse cx="100" cy="50" rx="70" ry="34" stroke="${D}" stroke-width="1" fill="none" transform="rotate(-30 100 50)"/>`},
+tagliatelle:()=>{let s='';const L='#f8dd93';const rib=(d,t)=>`<path d="${d}" ${t||''} stroke="${D}" stroke-width="11" fill="none"/><path d="${d}" ${t||''} stroke="${P}" stroke-width="8.5" fill="none"/><path d="${d}" ${t||''} stroke="${L}" stroke-width="1.6" fill="none" opacity=".9"/>`;[[0,40,24],[45,42,22],[95,38,25],[140,41,23],[25,26,14]].forEach(([a,rx,ry])=>{s+=rib(`M ${70-rx} 50 a ${rx} ${ry} 0 1 0 ${rx*2} 0 a ${rx} ${ry} 0 1 0 ${-rx*2} 0`,`transform="rotate(${a} 70 50)"`)});s+=rib('M104 60 C 128 74 142 42 166 54 S 186 68 196 62');s+=rib('M102 40 C 126 26 146 58 170 40 S 188 28 196 34');return s},
 pappardelle:()=>{let s='';for(let i=0;i<3;i++){const y=24+i*22;s+=`<path d="M10 ${y} C 50 ${y-14} 80 ${y+14} 120 ${y} S 170 ${y-10} 190 ${y}" stroke="${P}" stroke-width="15" fill="none"/><path d="M10 ${y+7} C 50 ${y-7} 80 ${y+21} 120 ${y+7} S 170 ${y-3} 190 ${y+7}" stroke="${D}" stroke-width="1" fill="none"/>`}return s},
 penne:()=>{let s='';[[40,30,-20],[100,58,10],[150,34,-35]].forEach(([x,y,r])=>{s+=`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-30 -9 L 24 -9 L 34 9 L -20 9 Z" fill="${P}" stroke="${D}"/><path d="M-22 -4 L 28 -4 M-18 2 L 30 2" stroke="${D}" stroke-width="1"/><ellipse cx="-25" cy="0" rx="4" ry="9" fill="${D}" transform="skewX(30)"/></g>`});return s},
 rigatoni:()=>{let s='';[[50,46,-12],[130,50,14]].forEach(([x,y,r])=>{s+=`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-34" y="-14" width="68" height="28" fill="${P}" stroke="${D}"/>${[-8,-3,2,7].map(o=>`<path d="M-34 ${o} H34" stroke="${D}" stroke-width="1.2"/>`).join('')}<ellipse cx="34" cy="0" rx="6" ry="14" fill="${P}" stroke="${D}"/><ellipse cx="34" cy="0" rx="3" ry="9" fill="${D}"/></g>`});return s},
